@@ -150,3 +150,24 @@ const calculoMultasDiasAtraso = (diasAtraso, tarifaDiaria = 500) => {
   return calculoMultaTotalFormateado;
 }
 
+const busquedaAvanzadaXMultiplesCriterios = (criterios) => {
+  // Función que busca libros que cumplan múltiples criterios usando filter y some
+  const filterBusqueda = libros.filter(libro =>
+    Object.entries(criterios).some(([clave, valor]) =>
+      libro[clave] && libro[clave].toString().toLowerCase().includes(valor.toString().toLowerCase())
+    )
+  );
+  console.log(`Búsqueda avanzada con criterios:`, filterBusqueda);
+  return filterBusqueda
+}
+
+// Ejemplo de uso de las nuevas funciones
+console.log("\n💰 CÁLCULO DE MULTAS:");
+const multa = calculoMultasDiasAtraso(34);
+console.log(`Multa total: $${multa}`);
+
+console.log("\n🔎 BÚSQUEDA AVANZADA POR MÚLTIPLES CRITERIOS:");
+const resultadosBusqueda = busquedaAvanzadaXMultiplesCriterios({ autor: "Martin", genero: "Programación" });
+resultadosBusqueda.forEach(({ titulo, autor }) => {
+  console.log(`- "${titulo}" por ${autor}`);
+});
