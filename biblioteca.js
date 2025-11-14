@@ -161,6 +161,16 @@ const busquedaAvanzadaXMultiplesCriterios = (criterios) => {
   return filterBusqueda
 }
 
+const resportePopularidadLibros = () => {
+  // Función que genera un reporte de popularidad por género
+  const reporte = libros.reduce((acc, { genero }) => {
+    acc[genero] = (acc[genero] || 0) + 1;
+    return acc;
+  }, {});
+  console.log(`Reporte de popularidad:`, reporte);
+  return reporte;
+}
+
 // Ejemplo de uso de las nuevas funciones
 console.log("\n💰 CÁLCULO DE MULTAS:");
 const multa = calculoMultasDiasAtraso(34);
@@ -170,4 +180,9 @@ console.log("\n🔎 BÚSQUEDA AVANZADA POR MÚLTIPLES CRITERIOS:");
 const resultadosBusqueda = busquedaAvanzadaXMultiplesCriterios({ autor: "Martin", genero: "Programación" });
 resultadosBusqueda.forEach(({ titulo, autor }) => {
   console.log(`- "${titulo}" por ${autor}`);
+});
+console.log("\n📈 REPORTE DE POPULARIDAD DE LIBROS:");
+const reportePopularidad = resportePopularidadLibros();
+Object.entries(reportePopularidad).forEach(([genero, cantidad]) => {
+  console.log(`Género: ${genero}, Cantidad de libros: ${cantidad}`);
 });
